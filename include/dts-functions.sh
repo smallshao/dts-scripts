@@ -294,12 +294,12 @@ board_config() {
   # We download firmwares via network. At this point, the network connection
   # must be up already.
 
-  if ! wait_for_network_connection true; then
-    FETCH_LOCALLY="true"
-    print_warning "DTS couldn't connect to the internet! Using local files instead."
-  fi
 
-  mkdir -p "$BOARD_CONFIG_PATH"
+
+
+
+
+
   if [ "$FETCH_LOCALLY" = "true" ]; then
     cp /firmware/dts-configs.tar.gz "$BOARD_CONFIG_PATH.tar.gz"
   else
