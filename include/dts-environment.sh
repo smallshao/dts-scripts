@@ -201,7 +201,12 @@ declare PLATFORM_SIGN_KEY
 
 # Other variables:
 # dts-scripts config path
-declare DTS_CONFIG_REF="${DTS_CONFIG_REF:-refs/heads/main}"
+# Default to main branch, but use develop for nightly builds
+if [ -f "/etc/dts-nightly" ] || [ "${DTS_NIGHTLY_BUILD:-false}" = "true" ]; then
+    declare DTS_CONFIG_REF="${DTS_CONFIG_REF:-refs/heads/develop}"
+else
+    declare DTS_CONFIG_REF="${DTS_CONFIG_REF:-refs/heads/main}"
+fi
 # Default values for flash chip related information:
 declare FLASH_CHIP_SELECT
 declare FLASH_CHIP_SIZE
