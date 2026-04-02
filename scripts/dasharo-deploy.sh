@@ -1223,6 +1223,9 @@ install_workflow() {
   # Set all global variables needed for installation:
   prepare_env install
 
+  # Check for network connection before downloading binaries:
+  wait_for_network_connection
+
   check_if_cpu_compatible
 
   # Download and verify firmware:
